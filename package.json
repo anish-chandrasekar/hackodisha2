@@ -1,0 +1,20 @@
+{
+  "name": "kfs-proof",
+  "private": true,
+  "scripts": {
+    "build": "esbuild frontend/app.tsx --bundle --jsx=automatic --minify --outfile=public/app.js",
+    "check": "tsc --noEmit --jsx react-jsx --target es2022 --moduleResolution bundler --module esnext --strict --skipLibCheck frontend/app.tsx",
+    "lint": "npm run check -- --noUnusedLocals --noUnusedParameters --noFallthroughCasesInSwitch && python3 -m compileall -q backend tests && node --check tests/browser.cjs"
+  },
+  "dependencies": {
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "lucide-react": "0.468.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "esbuild": "0.25.12",
+    "typescript": "5.7.3"
+  }
+}
